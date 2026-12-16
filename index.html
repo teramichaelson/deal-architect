@@ -14501,7 +14501,7 @@ function vMarketing(){ var t=mkTab(), main=t.indexOf('email')===0?'email':t, aud
  var tabs='<div class="tabs btabs" role="tablist" aria-label="Marketing sections">'+MK_TABS.map(function(x){ var on=main===x[0]; return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="mk-tab" data-t="'+x[0]+'">'+x[1]+(cnt[x[0]]?'<span class="c">'+cnt[x[0]]+'</span>':'')+'</button>'; }).join('')+'</div>';
  var r={acts:'',body:''}, sub='';
  if(main==='branding'){ r=mkStrip(vSettings()); sub='Your logo, colors and firm details appear on seller dashboards, listings, NDAs, agreements and emails.'; }
- else if(main==='leads'){ r=mkStrip(mkWith('btab2','bbs',function(){ return _mkBuyers(); }),mkLeadsUI); sub='Buyer inquiries from listing sites and email land here. You approve each reply, and the buyer gets your listing link with its online NDA.'; }
+ else if(main==='leads'){ r=mkStrip(mkWith('btab2','bbs',function(){ return _mkBuyers(); }),mkLeadsUI); sub=''; }
  else {
   if(!aud) r={acts:'',body:''};
   else if(aud==='buyers'){ if(U.spEd){ r={acts:'',body:spEditor()}; } else { r=mkStrip(mkWith('btab2','camp',function(){ return _mkBuyers(); })); if(!U.campEdit) r.body=spCard()+r.body; } }
@@ -14512,7 +14512,7 @@ function vMarketing(){ var t=mkTab(), main=t.indexOf('email')===0?'email':t, aud
   sub='Pick who you want to reach.';
   r.body='<div class="mk-aud" role="tablist" aria-label="Who do you want to reach">'+MK_AUD.map(function(a){ var on=aud===a[0]; return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="mk-aud" data-t="'+a[0]+'"><span class="mk-ic">'+ic(a[2],18)+'</span><span style="min-width:0"><b>'+a[1]+'</b><small>'+desc[a[0]]+'</small></span></button>'; }).join('')+'</div>'+r.body;
  }
- return '<div class="pagehead"><div><h1 class="h1">Marketing</h1></div>'+(r.acts?'<div style="display:flex;gap:8px;flex-wrap:wrap">'+r.acts+'</div>':'')+'</div>'+tabs+'<p class="sub mk-sub">'+sub+'</p>'+r.body; }
+ return '<div class="pagehead"><div><h1 class="h1">Marketing</h1></div>'+(r.acts?'<div style="display:flex;gap:8px;flex-wrap:wrap">'+r.acts+'</div>':'')+'</div>'+tabs+(sub?'<p class="sub mk-sub">'+sub+'</p>':'')+r.body; }
 
 /* the "settings" view is now Marketing (keeps every existing link to Branding working) */
 var _mkSettings=vSettings;
